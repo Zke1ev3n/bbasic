@@ -1,0 +1,99 @@
+//TODO Label
+<Integer>     ::= [-]?{digit}+
+<Type>        ::= [$%!]
+<NewLine>     ::= [CR, LF]+ | [CR]+
+<SUB ID>      ::= {Letter}+({Letter}?{digit}?{Symbols}?)*
+<ID>          ::= <SUB ID> 
+                | <SUB ID> <Type>
+                | <SUB ID> <Type> '(' <Dimension List> ')'
+
+<String>      ::= '"'{String Chars}*'"'
+<Integer>     ::= [-]?{digit}+
+<Real>        ::= [-]?{digit}+.{digit}+
+
+<Program> ::= <Lines> EOF
+
+<Lines>       ::= <Line> <Lines>
+                | <Line>
+
+<Line>        ::= <Statements> <NewLine>
+                | <Integer> <Statements> <NewLine>
+
+<Statements>  ::= <Statement> ':' <Statements>
+                | <Statement>
+
+<Statement>   ::= <IF Statement>
+                | <Print Statement>
+                | <AssignVariable>
+                | <VariableDeclaration>
+                | <EndStatement>
+                | <FunctionDeclaration>
+                | <Function>
+                | <ClsStatemtn>
+                | <ReturnStatemnt>
+
+<VariableDeclaration> ::= DIM <ID List>
+
+<FunctionDeclaration> ::= DECLARE Function <ID> '('<IDList>')'
+
+<Function> = FUNCTION <Typed ID> '('<IDList>')' <Lines> <NewLine> END FUNCTION
+
+<AssignVariable>  ::= <ID> '=' <Expression>
+
+<IDList> ::= <ID> , <ID List>
+            | <ID>
+
+<DimensionList> ::= <Integer> { ',' <Integer> }
+
+<IFStatement> ::= IF <Expression> THEN <Statement>
+                    | IF <Expression> THEN <NewLine> <Lines> END IF
+                    | IF <Expression> THEN <NewLine> <Lines> ELSE <Lines> END IF
+
+<PrintStatement> ::= PRINT <ExpressionList>
+
+<ExpressionList> ::= <Expression> ';' <Expression List>
+                   | <Expression> ',' <Expression List>
+                   | <Expression>
+
+<Expression> ::= <OrExp>
+
+<OrExp> ::= <OrExp> OR <AndExp>
+         | <AndExp>
+
+<AndExp> ::= <AndExp> AND <NotExp>
+          | <NotExp>
+
+<NotExp> ::= NOT <NotExp>
+          | <RelExp>
+
+<RelExp> ::= <RelExp> '=' <AddExp>
+          | <RelExp> '<>' <AddExp>
+          | <RelExp> '>' <AddExp>
+          | <RelExp> '>=' <AddExp>
+          | <RelExp> '<' <AddExp>
+          | <RelExp> '<=' <AddExp>
+          | <AddExp>
+
+<AddExp> ::= <AddExp> '+' <MultExp>
+          | <AddExp> '-' <MultExp>
+          | <MultExp>
+
+<MultExp> ::= <MultExp> '*' <UnaryExp>
+           | <MultExp> '/' <UnaryExp>
+           | <MultExp> 'MOD' <UnaryExp>
+           | <UnaryExp>
+
+<UnaryExp> ::= '-' <UnaryExp>
+            | <Primary>
+
+<Primary> ::= '(' <Expression> ')'
+           | <Literal>
+           | <ID>
+           | <ID> '(' <ExpressionList> ')'
+
+
+<Literal> ::= <Integer>
+            | <String>
+            | <Real>
+
+<EndStatement> ::= END

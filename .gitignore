@@ -1,0 +1,49 @@
+# Build directories
+build/
+bin/
+CMakeFiles/
+src/bbc/CMakeFiles/
+src/bbvm/CMakeFiles/
+Debug/
+Release/
+cmake-build-debug/
+
+# CMake generated files
+CMakeCache.txt
+cmake_install.cmake
+CMakeSettings.json
+Makefile
+
+# Compiled files
+*.o
+*.obj
+*.exe
+*.out
+*.app
+*.dll
+*.so
+*.dylib
+
+# IDE files
+.vscode/
+.idea/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+.vs/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# macOS archive directory
+__MACOSX/
+
+# Project specific
+*.log 
